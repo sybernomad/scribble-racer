@@ -1,5 +1,5 @@
 // Offline support: network-first for freshness, cache fallback when offline.
-const CACHE = 'scribble-racer-v3';
+const CACHE = 'scribble-racer-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -35,7 +35,7 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();

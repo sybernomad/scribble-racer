@@ -13,11 +13,13 @@ const PLAYER_COLOR = '#3f8cff';
 const RIVAL_COLOR = '#ff5a3c';
 
 // ---------------- save data ----------------
-const defaults = { unlocked: 1, stars: {}, best: {}, bestSolo: {}, sound: true, frame: 'kart', skin: 'ink', mode: 'race' };
+const defaults = { unlocked: 1, stars: {}, best: {}, bestSolo: {}, sound: true, frame: 'kart', skin: 'ink', mode: 'solo' };
 const save = (() => {
   try { return Object.assign({}, defaults, JSON.parse(localStorage.getItem(SAVE_KEY) || '{}')); }
   catch { return { ...defaults }; }
 })();
+// saves from before v2 stored 'race' only because it was the old default: switch them to solo once
+if (!save.v || save.v < 2) { save.mode = 'solo'; save.v = 2; }
 const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch {} };
 const totalStars = () => Object.values(save.stars).reduce((a, b) => a + b, 0);
 

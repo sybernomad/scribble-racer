@@ -28,7 +28,7 @@ It is a Progressive Web App: plain HTML, CSS and JavaScript with no build step a
 - ↺ sends you back to the last checkpoint if you get stuck.
 - **Two modes** (toggle on the course screen):
   - 🏁 **Race a rival**: win by 3s for ★★, by 7s for ★★★.
-  - 🧭 **Solo ride**: no opponent, just you and the course. ★ for finishing, ★ for a clean run (no crashes or resets), ★ for beating the par time.
+  - 🧭 **Solo ride** (default): no opponent, just you and the course. ★ for finishing, ★ for a clean run (no crashes or resets), ★ for beating the par time.
 - Stars from either mode unlock the next course and Garage items.
 - There are 9 races, each against a tougher rival. Beat a race to unlock the next. Win by more than 3 seconds for ★★, or by more than 7 seconds for ★★★.
 
