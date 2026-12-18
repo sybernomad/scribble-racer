@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#8fd8ff" />
+  <meta name="description" content="Draw your wheels, race your rival. A hyper-casual 3D drawing racer." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Scribble Racer" />
+  <title>Scribble Racer</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <div id="reactions"></div>
+
+  <!-- in-race HUD: just a progress bar -->
+  <div id="hud" class="hidden">
+    <div class="hud-row">
+      <button id="btn-pause" class="icon-btn" aria-label="Pause">❚❚</button>
+      <div id="progress">
+        <div id="prog-track"><div id="prog-fill"></div></div>
+        <span id="prog-rival" class="dot rival"></span>
+        <span id="prog-me" class="dot me"></span>
+        <span class="flag">🏁</span>
+      </div>
+    </div>
+    <div id="hint" class="hidden"></div>
+    <div id="countdown" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div id="tools">
+      <div id="history" aria-label="Recent wheels"></div>
+      <div id="actions">
+        <button id="btn-reset" class="act-btn small" aria-label="Back to checkpoint">↺</button>
+        <button id="btn-item" class="act-btn hidden" aria-label="Scribble your rival">✏️</button>
+        <button id="btn-boost" class="act-btn" aria-label="Boost"><span class="meter"><span id="boost-fill"></span></span><span class="lbl">⚡</span></button>
+      </div>
+    </div>
+    <div id="pad-wrap">
+      <canvas id="pad"></canvas>
+      <div id="pad-label">Draw your wheel here ✍️</div>
+      <div id="pad-lock" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- screens -->
+  <section id="menu" class="screen">
+    <div class="card">
+      <h1 class="logo">Scribble<span>Racer</span></h1>
+      <p class="tag">Draw your wheels. Beat your rival.</p>
+      <button id="btn-play" class="big-btn">▶ Play</button>
+      <div class="row2">
+        <button id="btn-garage" class="big-btn alt">🛠 Garage</button>
+        <button id="btn-how" class="big-btn alt">❓ How</button>
+      </div>
+      <div class="menu-foot">
+        <button id="btn-sound" class="icon-btn" aria-label="Toggle sound">🔊</button>
+        <button id="btn-install" class="icon-btn hidden" aria-label="Install app">⬇ Install</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="screen hidden">
+    <div class="card scroll">
+      <h2>How to play</h2>
+      <p>Your ride drives itself. <b>Draw a line in the sketchpad</b> — the moment you lift your finger it becomes your wheels. Redraw any time!</p>
+      <ul class="tips">
+        <li><span>⭕</span><b>Big circles</b> are fastest on roads — and tall enough to wade through <b>lava</b>.</li>
+        <li><span>⭐</span><b>Spiky or triangle</b> shapes grip <b>stairs, rainbow walls and ice</b>.</li>
+        <li><span>➕</span><b>Paddles / crosses</b> swim through <b>water</b>.</li>
+        <li><span>🌀</span><b>Propellers</b> (long blades) fly over <b>chasms</b>.</li>
+        <li><span>📏</span>Bigger drawing = bigger wheel.</li>
+        <li><span>⚡</span>Grab cubes to charge <b>Boost</b>. Pink cubes let you <b>scribble</b> your rival's wheels.</li>
+        <li><span>🧭</span>Just want to explore? Pick <b>Solo ride</b> — no rival, just you and the course.</li>
+        <li><span>⭐</span>Earn stars (win races, or in Solo: finish, ride clean, beat par) to unlock rides and tires in the <b>Garage</b>.</li>
+      </ul>
+      <button class="big-btn" data-back>Got it!</button>
+    </div>
+  </section>
+
+  <section id="levels" class="screen hidden">
+    <div class="card scroll">
+      <h2>Pick a course</h2>
+      <div id="mode-toggle" role="radiogroup" aria-label="Mode">
+        <button data-mode="race" role="radio">🏁 Race a rival</button>
+        <button data-mode="solo" role="radio">🧭 Solo ride</button>
+      </div>
+      <p id="mode-note"></p>
+      <div id="level-grid"></div>
+      <button class="big-btn alt" data-back>Back</button>
+    </div>
+  </section>
+
+  <section id="garage" class="screen hidden">
+    <div class="card scroll">
+      <h2>Garage <small id="garage-stars"></small></h2>
+      <h3>Rides</h3>
+      <div id="garage-frames" class="items"></div>
+      <h3>Tires</h3>
+      <div id="garage-skins" class="items"></div>
+      <button class="big-btn" data-back>Done</button>
+    </div>
+  </section>
+
+  <section id="pause" class="screen hidden dim">
+    <div class="card">
+      <h2>Paused</h2>
+      <button id="btn-resume" class="big-btn">Resume</button>
+      <button id="btn-restart" class="big-btn alt">Restart</button>
+      <button id="btn-quit" class="big-btn alt">Quit</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen hidden dim">
+    <div class="card">
+      <h2 id="res-title">You win!</h2>
+      <div id="res-stars"></div>
+      <p id="res-detail"></p>
+      <button id="btn-next" class="big-btn">Next race ▶</button>
+      <button id="btn-again" class="big-btn alt">Race again</button>
+      <button id="btn-menu" class="big-btn alt">Levels</button>
+    </div>
+  </section>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
