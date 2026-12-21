@@ -7,7 +7,7 @@ export const HINTS = {
   wall: { icon: '🧱', text: 'Steep wall — spiky wheels grip!' },
   ice: { icon: '🧊', text: 'Ice — spikes dig in, circles slide!' },
   water: { icon: '🌊', text: 'Water — draw paddles to swim!' },
-  lava: { icon: '🌋', text: 'Lava — huge wheels keep you above it!' },
+  lava: { icon: '🌋', text: 'Lava — big round wheels keep you above it!' },
   air: { icon: '🌀', text: 'Updraft — draw a propeller to fly!' },
   down: { icon: '⬇️', text: 'Drop ahead!' },
   bridge: { icon: '🌉', text: 'Bridge!' },
@@ -182,7 +182,7 @@ export class Track {
           add(x + p, y);
           for (let i = 1; i <= 6; i++) add(x0 + 9 + p + i, y0 - dep * (1 + Math.cos((i / 6) * Math.PI)) / 2);
           add(x + 6, y0);
-          this.zones.push({ type: 'lava', x0: x0 + 3, x1: x0 + 3 + 6 + p + 6, level: y0 - dep + 1.0 });
+          this.zones.push({ type: 'lava', x0: x0 + 3, x1: x0 + 3 + 6 + p + 6, level: y0 - dep + 0.8 });
           break;
         }
         case 'air': {

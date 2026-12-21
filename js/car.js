@@ -217,7 +217,7 @@ export class Car {
       }
       if (inLava) {
         wh.melt += dt;
-        wh.scale = Math.max(WHEEL_RMIN / shape.radius, wh.scale - 0.11 * dt);
+        wh.scale = Math.max(WHEEL_RMIN / shape.radius, wh.scale - 0.06 * dt);
         if (Math.random() < 0.15) this.events.push({ type: 'spark', x: ax, y: lava.level });
       }
     }

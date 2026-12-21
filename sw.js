@@ -1,5 +1,5 @@
 // Offline support: network-first for freshness, cache fallback when offline.
-const CACHE = 'scribble-racer-v4';
+const CACHE = 'scribble-racer-v5';
 const ASSETS = [
   './',
   './index.html',

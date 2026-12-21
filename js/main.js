@@ -2,7 +2,7 @@ import { Track, LEVELS, HINTS } from './track.js';
 import { Car } from './car.js';
 import { RivalAI } from './ai.js';
 import { Renderer3D, LANES } from './render3d.js';
-import { buildWheel, PRESETS, WHEEL_RMAX } from './shape.js';
+import { buildWheel, PRESETS, WHEEL_RMAX, SIZE_GAIN } from './shape.js';
 import { FRAMES, SKINS } from './vehicles.js';
 
 const $ = (id) => document.getElementById(id);
@@ -235,7 +235,7 @@ function showPadShape(shape) {
   clearPad();
   const r = padRect();
   if (shape) {
-    const k = (padBox() * 0.5) / (WHEEL_RMAX * 1.08);
+    const k = (padBox() * 0.5) / (WHEEL_RMAX * SIZE_GAIN);
     pctx.strokeStyle = 'rgba(20,20,30,0.18)';
     pctx.lineWidth = 9; pctx.lineCap = 'round'; pctx.lineJoin = 'round';
     pctx.beginPath();

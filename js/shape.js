@@ -3,6 +3,8 @@
 export const WHEEL_RMAX = 1.35;
 export const WHEEL_RMIN = 0.35;
 const SAMPLES = 44;
+// a stroke reaching ~80% of the way from the pad's center to its edge already makes the biggest wheel
+export const SIZE_GAIN = 1.25;
 
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
@@ -82,7 +84,7 @@ export function buildWheel(stroke, boxSize) {
   for (const p of rs) maxR = Math.max(maxR, Math.hypot(p.x - cx, p.y - cy));
   if (maxR < 2) return null;
 
-  const radius = Math.min(WHEEL_RMAX, Math.max(WHEEL_RMIN, (maxR / (boxSize * 0.5)) * WHEEL_RMAX * 1.08));
+  const radius = Math.min(WHEEL_RMAX, Math.max(WHEEL_RMIN, (maxR / (boxSize * 0.5)) * WHEEL_RMAX * SIZE_GAIN));
   const s = radius / maxR;
   const points = rs.map((p) => ({ x: (p.x - cx) * s, y: -(p.y - cy) * s }));
   return analyse(points, closed, radius);
@@ -157,15 +159,15 @@ function fromPolar(fn, n, closed = true) {
 }
 
 export const PRESETS = {
-  circle: () => buildWheel(fromPolar(() => 66, 60), 200),
-  bigCircle: () => buildWheel(fromPolar(() => 92, 60), 200),
+  circle: () => buildWheel(fromPolar(() => 57, 60), 200),
+  bigCircle: () => buildWheel(fromPolar(() => 80, 60), 200),
   star: () =>
     buildWheel(
       (() => {
         const s = [];
         for (let i = 0; i <= 10; i++) {
           const t = (i / 10) * Math.PI * 2 - Math.PI / 2;
-          const r = i % 2 === 0 ? 82 : 40;
+          const r = i % 2 === 0 ? 71 : 35;
           s.push({ x: 100 + Math.cos(t) * r, y: 100 + Math.sin(t) * r });
         }
         // densify edges so the corners survive smoothing
@@ -181,7 +183,7 @@ export const PRESETS = {
   cross: () => {
     const c = { x: 100, y: 100 };
     const arms = [
-      { x: 100, y: 10 }, { x: 190, y: 100 }, { x: 100, y: 190 }, { x: 10, y: 100 },
+      { x: 100, y: 22 }, { x: 178, y: 100 }, { x: 100, y: 178 }, { x: 22, y: 100 },
     ];
     const s = [];
     for (const a of arms) {
